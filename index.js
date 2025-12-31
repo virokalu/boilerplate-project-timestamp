@@ -38,6 +38,9 @@ app.get("/api/:date?", function (req, res) {
       date = new Date(dateString);
     }
   }
+  if (date.toString() === "Invalid Date") {
+    return res.json({ error: "Invalid Date" });
+  }
 
   // Return the JSON response
   res.json({
